@@ -1,0 +1,10 @@
+{
+    "timestamp": 1767104347,
+    "url": "http://localhost:8501",
+    "visual_score": 0.85,
+    "findings": [
+        "UI is responsive.",
+        "Metrics are clearly visible.",
+        "Suggestion: Add a dark mode toggle for a more premium feel."
+    ]
+}

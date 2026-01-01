@@ -1,0 +1,25 @@
+[project]
+name = "project-alter"
+version = "0.1.0"
+description = "Autonomous Life-cycle & Tooling Evolutionary Reactor"
+authors = [
+    {name = "Antigravity", email = "antigravity@gemini.com"},
+]
+dependencies = [
+    "fastapi",
+    "uvicorn",
+    "pydantic",
+    "watchdog",
+    "streamlit",
+    "requests",
+    "python-dotenv",
+    "openai",
+    "boto3",
+    "zeroconf",
+    "cryptography"
+]
+requires-python = ">=3.10"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"

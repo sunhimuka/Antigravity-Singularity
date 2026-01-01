@@ -1,0 +1,37 @@
+name: Antigravity Continuous Ignition
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Configure AWS credentials
+      uses: aws-actions/configure-aws-credentials@v4
+      with:
+        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        aws-region: ${{ secrets.AWS_REGION }}
+
+    - name: Package Singularity DNA
+      run: |
+        mkdir -p deploy_package
+        cp -r src deploy_package/
+        cp -r tools deploy_package/
+        cp requirements.txt deploy_package/
+        cp Dockerfile deploy_package/
+        cp docker-compose.yml deploy_package/
+        # Create a manifest for the ignition
+        echo "Ignition Timestamp: $(date)" > deploy_package/ignition_manifest.txt
+        echo "Commit SHA: $GITHUB_SHA" >> deploy_package/ignition_manifest.txt
+
+    - name: Deploy DNA to S3 (Ignition Point)
+      run: |
+        aws s3 sync deploy_package/ s3://antigravity-singularity-dna/node-alpha/ --delete
